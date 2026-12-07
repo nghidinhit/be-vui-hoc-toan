@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="UTF-8"><title>Kiểm thử luồng giao diện</title></head>
+<body><pre id="out">running…</pre>
+<iframe id="f" style="width:1000px;height:800px"></iframe>
+<script>
+// Mở index.html trong iframe và điều khiển: tạo hồ sơ → luyện mọi chủ đề → chơi 3 trò → phụ huynh → huy hiệu.
+// LƯU Ý: trang này XÓA dữ liệu localStorage của ứng dụng (cùng origin) trước khi chạy.
+const log = [], errs = [];
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const f = document.getElementById('f');
+let w, d;
+const $ = (s) => d.querySelector(s), $$ = (s) => [...d.querySelectorAll(s)];
+const check = (cond, msg) => { if (!cond) errs.push(msg); else log.push('ok: ' + msg); };
+const calc = (s) => { const [x, o, y] = s.split(' '); return o === '+' ? +x + +y : o === '-' ? x - y : o === '×' ? x * y : x / y; };
+async function go(h) { w.location.hash = '#/' + h; await sleep(50); }
+
+async function playPractice(id) {
+  await go('practice/' + id);
+  for (let i = 0; i < 10; i++) {
+    if ($('.btn-choice')) {
+      for (const b of $$('.btn-choice')) { if (!b.disabled && !$('.right') && !$('.next-btn')) { b.click(); await sleep(5); } }
+    } else {
+      for (let k = 0; k < 2 && !$('.next-btn') && !$('.display.right'); k++) {
+        '99999'.split('').forEach((c) => $(`[data-k="${c}"]`).click());
+        $('[data-k="ok"]').click(); await sleep(5);
+      }
+    }
+    const nb = $('.next-btn');
+    if (nb) nb.click(); else await sleep(1200);
+    await sleep(20);
+  }
+  check(!!$('.result'), 'kết quả hiện sau 10 câu: ' + id);
+}
+
+f.onload = async () => {
+  try {
+    w = f.contentWindow; d = w.document;
+    w.addEventListener('error', (e) => errs.push('JS error: ' + e.message));
+    w.localStorage.removeItem('bevuihoctoan.v1');
+    w.sessionStorage.removeItem('bevuihoctoan.parentOK');
+    w.App.storage.profiles().length = 0;
+    await go('profiles');
+    $('input[name=name]').value = 'Bông';
+    $('.av[data-a="🐼"]').click();
+    $('.profile-form').requestSubmit();
+    await sleep(50);
+    check(w.location.hash === '#/home', 'tạo hồ sơ → trang chủ');
+    check($$('.topic-card').length === 16 + 3, 'trang chủ lớp 1 có 16 chủ đề + 3 trò chơi');
+    check($('.topic-card').getAttribute('href').startsWith('#/topic/'), 'thẻ chủ đề mở màn chọn mức');
+    await go('topic/g1-add10');
+    check($$('.level-card').length === 3 && !!$('.level-card.rec'), 'màn chọn mức có 3 mức và mức gợi ý');
+    $$('.level-card')[2].click(); await sleep(80);
+    check(w.location.hash === '#/practice/g1-add10/3' && /Mức 3/.test($('.topic-tag').textContent), 'chọn Mức 3 → luyện ở mức 3');
+    for (const t of w.App.TOPICS) check(t.maxLevel === 3, 'chủ đề có 3 mức: ' + t.id);
+
+    for (const t of w.App.TOPICS) {
+      w.App.storage.current().grade = t.grade;
+      await playPractice(t.id);
+    }
+    const p = w.App.storage.current();
+    const NT = w.App.TOPICS.length;
+    check(p.history.length === NT, `lưu ${NT} lượt luyện tập (${p.history.length})`);
+    check(p.badges.includes('first') && p.badges.includes('explorer1') && p.badges.includes('explorer2'), 'nhận huy hiệu: ' + p.badges.join(','));
+
+    await go('game/balloon'); await sleep(2500);
+    const rafOk = await Promise.race([new Promise((r) => w.requestAnimationFrame(() => r(true))), sleep(500).then(() => false)]);
+    log.push('requestAnimationFrame chạy trong iframe: ' + rafOk);
+    // Chrome headless với --virtual-time-budget không chạy requestAnimationFrame: bỏ qua kiểm tra này
+    if (rafOk) check($$('.balloon').length > 0, 'bóng bay xuất hiện');
+    else log.push('bỏ qua: bóng bay (requestAnimationFrame không chạy)');
+    const r = calc($('.g-problem').textContent.split('=')[0].trim());
+    const hit = $$('.balloon').find((x) => +x.textContent === r);
+    if (hit) { hit.dispatchEvent(new w.PointerEvent('pointerdown', { bubbles: true })); await sleep(50); }
+    check($('.g-score').textContent === (hit ? '1' : '0'), 'bắn trúng bóng tăng điểm (trúng=' + !!hit + ')');
+    await sleep(60000);
+    check(!!$('.result'), 'bắn bóng kết thúc sau 60 giây');
+
+    await go('game/match');
+    check($$('.mcard').length === 12, 'lật thẻ có 12 thẻ');
+    const cards = $$('.mcard');
+    const val = (c) => c.querySelector('.front').textContent;
+    for (const c of cards.filter((c) => c.classList.contains('expr'))) {
+      const m = cards.find((n) => n.classList.contains('num') && +val(n) === calc(val(c)));
+      c.click(); m.click(); await sleep(20);
+    }
+    await sleep(800);
+    check(!!$('.result') && /6/.test($('.result').textContent), 'lật thẻ hoàn thành trong 6 lượt');
+
+    await go('game/race');
+    for (let i = 0; i < 10; i++) {
+      const r2 = calc($('.g-q').textContent.split('=')[0].trim());
+      $$('.race-choices button').find((x) => +x.textContent === r2).click();
+      await sleep(10);
+    }
+    await sleep(900);
+    check(!!$('.result'), 'đua xe về đích');
+    check(Object.keys(p.games).length === 3 && p.badges.includes('gamer'), 'ghi kỷ lục 3 trò chơi');
+
+    await go('parent');
+    check(!!$('.gate'), 'trang phụ huynh có khóa');
+    w.sessionStorage.setItem('bevuihoctoan.parentOK', '1');
+    await go('home'); await go('parent');
+    check($$('.stat').length === 5 && $$('.trow').length === NT && !!$('.chart'), 'trang phụ huynh hiển thị thống kê');
+    await go('badges');
+    check($$('.badge').length === w.App.rewards.BADGES.length, 'trang huy hiệu');
+
+    const saved = JSON.parse(w.localStorage.getItem('bevuihoctoan.v1'));
+    check(saved.profiles[0].history.length === NT + 3, `localStorage lưu ${NT + 3} hoạt động`);
+  } catch (e) { errs.push('EXCEPTION: ' + e.stack); }
+  document.getElementById('out').textContent = (errs.length ? 'FAIL\n' + errs.join('\n') + '\n---\n' : 'PASS\n') + log.join('\n');
+};
+// Chỉ chạy khi có ?run=1 — tránh vô tình xóa dữ liệu của bé khi mở trang này trên web
+if (/[?&]run=1\b/.test(location.search)) f.src = '../index.html';
+else document.getElementById('out').textContent = 'Trang kiểm thử này sẽ XÓA dữ liệu học đã lưu. Thêm ?run=1 vào địa chỉ để chạy.';
+</script></body></html>

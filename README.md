@@ -1,0 +1,85 @@
+# Bé Vui Học Toán 🧮
+
+Ứng dụng web dạy toán cho trẻ **lớp 1 và lớp 2** (chương trình GDPT 2018). Bé vừa học vừa chơi. Ứng dụng viết bằng HTML/CSS/JavaScript thuần, không cần cài đặt và chạy được khi không có mạng.
+
+## Chạy ứng dụng
+
+- Cách 1: mở trực tiếp file `index.html` bằng trình duyệt (Chrome, Edge, Firefox, Safari).
+- Cách 2: chạy một web server tĩnh trong thư mục này:
+  ```bash
+  python3 -m http.server 8000
+  # mở http://localhost:8000
+  ```
+
+## Tính năng
+
+- **Hồ sơ cho từng bé**: dùng được cho nhiều bé trên cùng một máy. Tiến độ được lưu trong `localStorage` của trình duyệt.
+- **25 chủ đề luyện tập**, mỗi lượt 10, 15 hoặc 20 câu (phụ huynh chọn), câu hỏi sinh ngẫu nhiên. **Mọi chủ đề đều có 3 mức** (Làm quen, Nâng cao, Thử thách). Bấm vào một chủ đề, bé tự chọn mức; mức gợi ý được đánh dấu ✨ theo kết quả các lượt trước.
+  - Lớp 1, cơ bản: đếm số, so sánh, cộng trừ trong 10, cộng trừ không nhớ trong 100, chục và đơn vị, hình học, đo độ dài (cm), giờ và ngày.
+  - Lớp 1, **nâng cao** (`js/generators-advanced.js`, mọi phép tính đều không nhớ đúng chương trình lớp 1):
+    - *Điền số so sánh*: tìm số lớn nhất / bé nhất (`13 + ? < 17`, `15 - ? > 11`, `? - 4 < 5`, `? + ? < 9`, `5 + ? < 3 + 6`); đếm số điền được (`12 < ? < 17`); so sánh hai phép tính.
+    - *Tìm số, điền dấu*: `? + 5 = 9`, `3 + ? - 2 = 6`, `7 + 2 = 4 + ?`, điền một hoặc hai dấu + / -, các ô trống điền cùng một số.
+    - *Tính nhẩm nhiều số*: `3 + 4 - 2`, `40 + 30 - 20`, dãy 4 số.
+    - *Quy luật dãy số*: dãy cách đều tăng / giảm, dãy hình lặp lại, dãy có khoảng cách tăng dần, số thứ k của dãy, dãy có bao nhiêu số.
+    - *Thử thách về số*: số lớn nhất / bé nhất có một, hai chữ số; số tròn chục gần nhất; đọc và viết số; lập số từ 3 chữ số; đếm số trong khoảng; tổng các chữ số; sắp xếp.
+    - *Đếm hình*: tam giác chung đỉnh, đoạn thẳng trên một đường, hình chữ nhật trong dải, hình vuông 2×2, hình chữ nhật có đường chéo.
+    - *Toán đố*: thêm / bớt, nhiều hơn / ít hơn, tuổi, xếp hàng, cưa gỗ và trồng cây, đếm chân, tuần lễ, tìm số, bài toán ba bước.
+  - **Mức 3 "Thử thách"** cho các chủ đề nâng cao lớp 1 (`js/generators-challenge.js`): chủ yếu dùng số có hai chữ số đến 100, phép tính 3–5 số, đếm hình lớn hơn, toán đố khó hơn.
+  - **Chủ đề cơ bản cũng có Mức 3 và nhiều dạng mới** (`js/generators-levels.js`):
+    - lớp 1: đếm thêm / đếm lùi 2, 5, 10; thanh chục và ô đơn vị; sắp xếp số; số tròn chục gần nhất; tách số; phép tính 3–4 số; số gồm 5 chục 14 đơn vị; vị trí trái / phải; tổng số cạnh; so sánh bút chì; đoạn thẳng AB + BC; giờ và ngày nhiều bước;
+    - lớp 2: tách để tính qua 10, tìm số hạng / số bị trừ, phép tính 3 số có nhớ, số có ba chữ số (lập số, cộng trừ không nhớ, tròn trăm), nhân chia kết hợp cộng trừ, đổi `2 dm 5 cm`, cộng phút, lịch tháng, trả lại tiền, toán hai bước.
+  - **Số chẵn, số lẻ**:
+    - tìm số chẵn / lẻ lớn nhất, bé nhất điền vào ô trống (`13 + ? < 27`);
+    - đếm số lẻ điền được (`67 < ? < 89`);
+    - số chẵn lớn nhất có hai chữ số khác nhau, số lẻ liền sau 47;
+    - từ 38 đến 57 có bao nhiêu số lẻ; lập số chẵn lớn nhất từ 3 chữ số; dãy các số lẻ.
+  - Dạng "điền số so sánh" được giải bằng cách thử mọi số từ 0 đến 100, nên đáp án luôn đúng. Ứng dụng chỉ hỏi khi chính dấu so sánh quyết định đáp án.
+  - Ôn tập tổng hợp lớp 1 và lớp 2: trộn mọi dạng bài.
+- **Độ khó**:
+  - Mặc định "Tự động": bé lên 1 mức khi 2 lượt liền đúng từ 80% trở lên, xuống 1 mức khi một lượt đúng dưới 40%.
+  - Phụ huynh có thể cố định Mức 1, 2 hoặc 3 trong Góc phụ huynh.
+  - Lớp 2: cộng trừ có nhớ trong 20 và trong 100, số đến 1000, nhân chia 2 và 5, đơn vị đo (kg, l, cm, dm, m, km), thời gian, tiền Việt Nam, toán có lời văn.
+- **Phản hồi thân thiện**: trả lời sai được thử lại 1 lần, sai lần nữa thì hiện đáp án đúng. Có thể trả lời bằng bàn phím: phím số, Enter, Backspace; phím 1–4 để chọn đáp án.
+- **3 trò chơi**: Bắn bóng bay (60 giây), Lật thẻ ghép cặp, Đua xe tính nhẩm. Mỗi trò đều ghi lại kỷ lục.
+- **Phần thưởng**: sao (1–3 sao mỗi lượt), 12 huy hiệu, chuỗi ngày học liên tiếp, mục tiêu học mỗi ngày.
+- **Góc phụ huynh**: phải giải một phép nhân mới vào được. Trang này cho xem:
+  - tỉ lệ đúng theo từng chủ đề và các chủ đề cần luyện thêm;
+  - số phút học trong 7 ngày qua và các hoạt động gần đây;
+  - cài đặt lớp, mục tiêu mỗi ngày, xóa tiến độ, xóa hồ sơ.
+
+## Cấu trúc
+
+```
+index.html          khung trang
+css/style.css       giao diện
+js/util.js          hàm tiện ích
+js/storage.js       hồ sơ và tiến độ (localStorage)
+js/router.js        điều hướng theo hash (#/home, #/practice/g1-add10, ...)
+js/generators.js    sinh câu hỏi cho từng chủ đề
+js/generators-advanced.js   dạng bài nâng cao lớp 1
+js/generators-challenge.js  mức 3 thử thách, số chẵn / số lẻ
+js/generators-levels.js     thêm dạng bài và mức 3 cho các chủ đề cơ bản lớp 1, lớp 2
+js/topics.js        danh mục chủ đề và trò chơi
+js/practice.js      màn luyện tập
+js/rewards.js       sao, huy hiệu, pháo giấy, màn kết quả
+js/games.js         3 trò chơi
+js/parent.js        góc phụ huynh
+js/app.js           chọn hồ sơ, trang chủ, huy hiệu; khởi động
+tests/tests.html    kiểm thử bộ sinh câu hỏi
+tests/e2e.html      kiểm thử luồng giao diện (chỉ chạy với ?run=1, sẽ XÓA dữ liệu đã lưu)
+```
+
+Muốn thêm chủ đề mới: viết một hàm `G.ten(level)` trong `js/generators.js` trả về `{ type: 'choice'|'input', prompt, visual?, answer, options?, unit? }`, rồi khai báo chủ đề đó trong `App.TOPICS` (`js/topics.js`).
+
+## Kiểm thử
+
+Mở `tests/tests.html` trong trình duyệt, hoặc chạy headless:
+
+```bash
+google-chrome --headless=new --allow-file-access-from-files --dump-dom "file://$PWD/tests/tests.html" | grep -A3 '<pre'
+google-chrome --headless=new --allow-file-access-from-files --virtual-time-budget=700000 --dump-dom "file://$PWD/tests/e2e.html?run=1" | grep -A40 '<pre'
+```
+
+## Đưa lên mạng
+
+Đây là trang tĩnh nên có thể đưa lên GitHub Pages, Netlify hoặc Vercel mà không cần cấu hình gì thêm.
