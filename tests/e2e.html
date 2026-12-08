@@ -45,7 +45,7 @@ f.onload = async () => {
     $('.profile-form').requestSubmit();
     await sleep(50);
     check(w.location.hash === '#/home', 'tạo hồ sơ → trang chủ');
-    check($$('.topic-card').length === 26 + 3 + 3, 'trang chủ lớp 1 có 26 chủ đề + 3 đề thi thử + 3 trò chơi');
+    check($$('.topic-card').length === 32 + 3 + 3, 'trang chủ lớp 1 có 32 chủ đề + 3 đề thi thử + 3 trò chơi');
     check($('.topic-card').getAttribute('href').startsWith('#/topic/'), 'thẻ chủ đề mở màn chọn mức');
     await go('topic/g1-add10');
     check($$('.level-card').length === 3 && !!$('.level-card.rec'), 'màn chọn mức có 3 mức và mức gợi ý');

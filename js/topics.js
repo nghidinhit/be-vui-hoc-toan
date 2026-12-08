@@ -41,7 +41,7 @@
   }
 
   // Nâng cao kiểu phiếu cuối tuần (dạng bài phiếu nâng cao của các trường như I-sắc Niu-tơn)
-  const NCOLORS = ['#6d4c41', '#00838f', '#558b2f', '#ad1457', '#f57f17'];
+  const NCOLORS = ['#6d4c41', '#00838f', '#558b2f', '#ad1457', '#f57f17', '#5d4037', '#283593', '#00695c', '#c2185b', '#6a1b9a', '#e65100'];
   for (const grade of [1, 2]) {
     App.gen.newton.AREAS.forEach((a, i) => {
       App.TOPICS.push({
