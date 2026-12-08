@@ -325,3 +325,32 @@ small { font-weight: 600; }
 .shape-lbl { display: flex; flex-direction: column; align-items: center; font-size: 1.3rem; }
 .emoji-group.lineup { gap: 14px; font-size: 2.6rem; max-width: none; }
 .lineup-wrap { display: flex; flex-direction: column; align-items: center; }
+
+/* ---------- Toán tư duy & thi thử ---------- */
+.eq-lines { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 1.7rem; font-weight: 800; }
+.cross { display: grid; grid-template-columns: repeat(3, 60px); grid-auto-rows: 60px; gap: 4px; justify-content: center; }
+.cx-cell, .ms { display: grid; place-items: center; border: 3px solid #5c6bc0; border-radius: 10px; background: #fff; font-size: 1.6rem; font-weight: 800; }
+.cx-cell.q, .ms.q { background: #fff3c4; color: #e65100; }
+.magic { display: grid; grid-template-columns: repeat(3, 62px); grid-auto-rows: 62px; gap: 4px; justify-content: center; }
+.exam .topbar { justify-content: space-between; }
+.exam-timer { font-size: 1.3rem; font-weight: 800; background: #fff; border-radius: 999px; padding: 6px 16px; box-shadow: 0 2px 6px rgba(0,0,0,.08); }
+.exam-timer.low { color: #fff; background: var(--red, #e53935); }
+.exam-nav { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 6px 0 12px; }
+.exam-nav button { width: 38px; height: 38px; border-radius: 10px; border: 2px solid #cfd8dc; background: #fff; font-weight: 800; cursor: pointer; font-family: inherit; }
+.exam-nav button.done { background: #c8e6c9; border-color: #66bb6a; }
+.exam-nav button.cur { outline: 3px solid #ff7043; }
+.btn-choice.sel { background: #bbdefb; border-color: #1e88e5; box-shadow: 0 0 0 3px #1e88e5 inset; }
+.btn-choice .lt { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #eceff1; font-size: 0.9rem; margin-right: 4px; vertical-align: middle; }
+.answers.choices.five { grid-template-columns: repeat(5, 1fr); }
+@media (max-width: 600px) { .answers.choices.five { grid-template-columns: repeat(3, 1fr); } }
+.exam-move { margin-top: 14px; }
+.exam-intro ul { text-align: left; line-height: 1.7; }
+.area-table { margin: 10px auto; border-collapse: collapse; min-width: 280px; }
+.area-table td { padding: 4px 8px; text-align: left; }
+.area-table .bar { width: 120px; height: 12px; background: #eceff1; border-radius: 6px; overflow: hidden; }
+.area-table .bar div { height: 100%; background: #66bb6a; }
+.review { text-align: left; display: grid; gap: 8px; margin-bottom: 16px; }
+.rv { border-radius: 12px; padding: 8px 12px; background: #f1f8e9; }
+.rv.no { background: #ffebee; }
+.rv summary { cursor: pointer; }
+.answers.choices.five.wide { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }

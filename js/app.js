@@ -106,6 +106,9 @@
       </div>`;
       }).join('')}
 
+      <h2 class="section">📝 Thi thử toán quốc tế</h2>
+      <div class="topic-grid exams">${App.examCardsHTML(p)}</div>
+
       <h2 class="section">🎮 Trò chơi</h2>
       <div class="topic-grid games">
         ${App.GAMES.map((g) => `<a class="topic-card" href="#/game/${g.id}" style="--c:${g.color}">
@@ -167,6 +170,8 @@
 
   const r = App.router;
   r.add('topic/:id', topic);
+  r.add('exams', App.screens.exams);
+  r.add('exam/:id', App.screens.exam);
   r.add('practice/:id/:lv', App.screens.practice);
   r.add('home', home);
   r.add('profiles', profiles);

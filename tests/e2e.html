@@ -45,7 +45,7 @@ f.onload = async () => {
     $('.profile-form').requestSubmit();
     await sleep(50);
     check(w.location.hash === '#/home', 'tạo hồ sơ → trang chủ');
-    check($$('.topic-card').length === 16 + 3, 'trang chủ lớp 1 có 16 chủ đề + 3 trò chơi');
+    check($$('.topic-card').length === 21 + 3 + 3, 'trang chủ lớp 1 có 21 chủ đề + 3 đề thi thử + 3 trò chơi');
     check($('.topic-card').getAttribute('href').startsWith('#/topic/'), 'thẻ chủ đề mở màn chọn mức');
     await go('topic/g1-add10');
     check($$('.level-card').length === 3 && !!$('.level-card.rec'), 'màn chọn mức có 3 mức và mức gợi ý');
@@ -96,6 +96,31 @@ f.onload = async () => {
     check(!!$('.result'), 'đua xe về đích');
     check(Object.keys(p.games).length === 3 && p.badges.includes('gamer'), 'ghi kỷ lục 3 trò chơi');
 
+    // ---- Thi thử ----
+    for (const g of [1, 2]) for (const [k, n, mx] of [['kangaroo', 24, 96], ['timo', 25, 100], ['mini', 10, 100]]) {
+      const items = w.App.buildExam(k, g);
+      const okStruct = items.length === n && items.reduce((a, x) => a + x.pts, 0) === mx &&
+        items.every((x) => x.q.answer !== undefined && (x.q.type !== 'choice' || x.q.options.includes(x.q.answer)));
+      check(okStruct, `đề ${k} lớp ${g}: ${n} câu, ${mx} điểm`);
+      if (k === 'kangaroo') check(items.filter((x) => x.q.type === 'choice' && x.q.options.length === 5).length >= 20, 'đề Kangaroo phần lớn có 5 lựa chọn');
+      if (k === 'timo') check(new Set(items.map((x) => x.topic.id)).size === 5, 'đề TIMO đủ 5 mảng');
+    }
+    w.confirm = () => true;
+    for (const k of ['kangaroo', 'timo', 'mini']) {
+      await go('exam/' + k);
+      $('.start-btn').click(); await sleep(30);
+      check($$('.exam-nav button').length === (k === 'kangaroo' ? 24 : k === 'timo' ? 25 : 10), 'bắt đầu thi: ' + k);
+      for (let i = 0; i < 3; i++) {
+        if ($('.btn-choice')) $('.btn-choice').click(); else { $('[data-k="1"]').click(); }
+        $('.next-q').click(); await sleep(10);
+      }
+      check($$('.exam-nav .done').length === 3, 'lưu câu trả lời khi chuyển câu: ' + k);
+      $('.submit-btn').click(); await sleep(50);
+      check(!!$('.result') && $$('.rv').length > 0 && !!$('.area-table'), 'nộp bài → kết quả và xem lại: ' + k);
+    }
+    await go('exams');
+    check($$('.topic-card').length === 3 && /Tốt nhất/.test($('.topic-card').textContent), 'trang thi thử hiện điểm tốt nhất');
+
     await go('parent');
     check(!!$('.gate'), 'trang phụ huynh có khóa');
     w.sessionStorage.setItem('bevuihoctoan.parentOK', '1');
@@ -105,7 +130,7 @@ f.onload = async () => {
     check($$('.badge').length === w.App.rewards.BADGES.length, 'trang huy hiệu');
 
     const saved = JSON.parse(w.localStorage.getItem('bevuihoctoan.v1'));
-    check(saved.profiles[0].history.length === NT + 3, `localStorage lưu ${NT + 3} hoạt động`);
+    check(saved.profiles[0].history.length === NT + 6, `localStorage lưu ${NT + 6} hoạt động`);
   } catch (e) { errs.push('EXCEPTION: ' + e.stack); }
   document.getElementById('out').textContent = (errs.length ? 'FAIL\n' + errs.join('\n') + '\n---\n' : 'PASS\n') + log.join('\n');
 };

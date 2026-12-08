@@ -17,6 +17,7 @@
     { id: 'explorer2', icon: '🚀', title: 'Nhà thám hiểm lớp 2', desc: 'Học đủ mọi chủ đề lớp 2', check: (p) => doneAllTopics(p, 2) },
     { id: 'mulking', icon: '👑', title: 'Vua bảng nhân', desc: 'Đạt 3 sao chủ đề Nhân chia 2 và 5', check: (p) => practice(p).some((h) => h.topicId === 'g2-mul' && h.stars === 3) },
     { id: 'clock', icon: '⏰', title: 'Bạn của đồng hồ', desc: 'Đạt 3 sao chủ đề về giờ', check: (p) => practice(p).some((h) => (h.topicId === 'g1-time' || h.topicId === 'g2-time') && h.stars === 3) },
+    { id: 'olympiad', icon: '🦘', title: 'Nhà vô địch nhí', desc: 'Đạt từ 70% điểm trong một đề thi thử', check: (p) => p.history.some((h) => h.kind === 'exam' && h.score >= 0.7 * h.max) },
     { id: 'gamer', icon: '🎮', title: 'Tay chơi giỏi', desc: 'Chơi đủ cả 3 trò chơi', check: (p) => App.GAMES.every((g) => p.games[g.id]) },
   ];
 

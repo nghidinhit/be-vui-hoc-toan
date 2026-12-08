@@ -29,6 +29,17 @@
     { id: 'g2-word', grade: 2, title: 'Toán có lời văn', desc: 'Giải bài toán đơn giản', icon: '📖', color: '#ffb74d', gen: G.word },
   ];
 
+  // Toán tư duy & luyện thi quốc tế: 5 mảng như đề TIMO / HKIMO; lớp 2 khó hơn lớp 1 một bậc
+  const CCOLORS = ['#7e57c2', '#ef6c00', '#00897b', '#3949ab', '#c2185b'];
+  for (const grade of [1, 2]) {
+    App.gen.contest.AREAS.forEach((a, i) => {
+      App.TOPICS.push({
+        id: `g${grade}-c-${a.key}`, grade, group: 'Thi quốc tế', maxLevel: 3, title: a.title, desc: a.desc, icon: a.icon, color: CCOLORS[i],
+        area: a.key, gen: (level) => a.gen(level + grade - 1),
+      });
+    });
+  }
+
   // Ôn tập tổng hợp: trộn câu hỏi của mọi chủ đề trong lớp
   for (const grade of [1, 2]) {
     const gens = App.TOPICS.filter((t) => t.grade === grade).map((t) => (level) => t.gen(Math.min(level, t.maxLevel || 3)));
@@ -53,6 +64,7 @@
   App.TOPIC_GROUPS = [
     { id: 'Cơ bản', title: '📚 Luyện tập cơ bản' },
     { id: 'Nâng cao', title: '🚀 Nâng cao' },
+    { id: 'Thi quốc tế', title: '🏅 Toán tư duy & luyện thi quốc tế (Kangaroo, TIMO, HKIMO, SASMO)' },
     { id: 'Tổng hợp', title: '🏆 Ôn tập tổng hợp' },
   ];
 

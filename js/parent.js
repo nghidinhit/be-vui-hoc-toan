@@ -73,7 +73,8 @@
     const total = prac.reduce((a, h) => a + h.total, 0);
     const weak = App.TOPICS.map((t) => ({ t, st: S.topicStats(p, t.id) })).filter((x) => x.st.sessions && x.st.accuracy < 0.7);
     const recent = p.history.slice(-10).reverse();
-    const nameOf = (h) => (h.kind === 'practice' ? (App.topicById(h.topicId) || {}).title : '🎮 ' + (App.gameById(h.gameId) || {}).title);
+    const nameOf = (h) => (h.kind === 'practice' ? (App.topicById(h.topicId) || {}).title : h.kind === 'exam' ? '📝 ' + (App.examById(h.examId) || {}).title + ` (lớp ${h.grade})` : '🎮 ' + (App.gameById(h.gameId) || {}).title);
+    const exams = p.history.filter((h) => h.kind === 'exam').slice(-8).reverse();
 
     el.innerHTML = `
       <div class="parent">
@@ -96,13 +97,18 @@
           <h2>Cần luyện thêm</h2>
           ${weak.length ? `<ul class="weak">${weak.map((x) => `<li><a href="#/practice/${x.t.id}">${x.t.icon} ${x.t.title}</a> — đúng ${Math.round(x.st.accuracy * 100)}%</li>`).join('')}</ul>` : '<p class="muted">Chưa có chủ đề nào dưới 70%. Tuyệt vời! 👏</p>'}
         </div>
+        <div class="card"><h2>📝 Thi thử toán quốc tế</h2>
+          ${exams.length ? `<table class="recent"><tr><th>Ngày</th><th>Đề</th><th>Điểm</th><th>Đúng</th><th>Thời gian</th></tr>
+            ${exams.map((h) => `<tr><td>${h.date.slice(8)}/${h.date.slice(5, 7)}</td><td>${esc(nameOf(h))}</td><td><b>${h.score}/${h.max}</b> (${Math.round((h.score / h.max) * 100)}%)</td><td>${h.correct}/${h.total}</td><td>${Math.round(h.durationSec / 60)} phút</td></tr>`).join('')}</table>`
+            : '<p class="muted">Bé chưa làm đề thi thử nào. Vào trang chủ → mục "Thi thử" để bắt đầu.</p>'}
+        </div>
         <div class="card"><h2>Kết quả theo chủ đề — Lớp 1</h2>${topicRows(p, 1)}</div>
         <div class="card"><h2>Kết quả theo chủ đề — Lớp 2</h2>${topicRows(p, 2)}</div>
         <div class="card">
           <h2>Hoạt động gần đây</h2>
           ${recent.length ? `<table class="recent"><tr><th>Ngày</th><th>Hoạt động</th><th>Kết quả</th><th>Sao</th></tr>
             ${recent.map((h) => `<tr><td>${h.date.slice(8)}/${h.date.slice(5, 7)}</td><td>${esc(nameOf(h) || '')}</td>
-              <td>${h.kind === 'practice' ? `${h.correct}/${h.total}` : h.gameId === 'balloon' ? `${h.score} bóng` : h.gameId === 'match' ? `${h.score} lượt` : `${h.score} giây`}</td>
+              <td>${h.kind === 'practice' ? `${h.correct}/${h.total}` : h.kind === 'exam' ? `${h.score}/${h.max} điểm` : h.gameId === 'balloon' ? `${h.score} bóng` : h.gameId === 'match' ? `${h.score} lượt` : `${h.score} giây`}</td>
               <td class="stars-txt">${starsText(h.stars)}</td></tr>`).join('')}</table>` : '<p class="muted">Chưa có hoạt động nào.</p>'}
         </div>
         <div class="card settings">

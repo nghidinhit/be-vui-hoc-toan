@@ -14,7 +14,7 @@
 ## Tính năng
 
 - **Hồ sơ cho từng bé**: dùng được cho nhiều bé trên cùng một máy. Tiến độ được lưu trong `localStorage` của trình duyệt.
-- **25 chủ đề luyện tập**, mỗi lượt 10, 15 hoặc 20 câu (phụ huynh chọn), câu hỏi sinh ngẫu nhiên. **Mọi chủ đề đều có 3 mức** (Làm quen, Nâng cao, Thử thách). Bấm vào một chủ đề, bé tự chọn mức; mức gợi ý được đánh dấu ✨ theo kết quả các lượt trước.
+- **35 chủ đề luyện tập**, mỗi lượt 10, 15 hoặc 20 câu (phụ huynh chọn), câu hỏi sinh ngẫu nhiên. **Mọi chủ đề đều có 3 mức** (Làm quen, Nâng cao, Thử thách). Bấm vào một chủ đề, bé tự chọn mức; mức gợi ý được đánh dấu ✨ theo kết quả các lượt trước.
   - Lớp 1, cơ bản: đếm số, so sánh, cộng trừ trong 10, cộng trừ không nhớ trong 100, chục và đơn vị, hình học, đo độ dài (cm), giờ và ngày.
   - Lớp 1, **nâng cao** (`js/generators-advanced.js`, mọi phép tính đều không nhớ đúng chương trình lớp 1):
     - *Điền số so sánh*: tìm số lớn nhất / bé nhất (`13 + ? < 17`, `15 - ? > 11`, `? - 4 < 5`, `? + ? < 9`, `5 + ? < 3 + 6`); đếm số điền được (`12 < ? < 17`); so sánh hai phép tính.
@@ -35,13 +35,24 @@
     - từ 38 đến 57 có bao nhiêu số lẻ; lập số chẵn lớn nhất từ 3 chữ số; dãy các số lẻ.
   - Dạng "điền số so sánh" được giải bằng cách thử mọi số từ 0 đến 100, nên đáp án luôn đúng. Ứng dụng chỉ hỏi khi chính dấu so sánh quyết định đáp án.
   - Ôn tập tổng hợp lớp 1 và lớp 2: trộn mọi dạng bài.
+- **Toán tư duy & luyện thi quốc tế** (`js/generators-contest.js`): 5 chủ đề cho mỗi lớp, chia theo 5 mảng của đề TIMO / HKIMO. Lớp 2 khó hơn lớp 1 một bậc.
+  - *Tư duy logic*: xếp hạng (ai cao nhất), câu cá "ít nhất / không quá", xếp hàng, tuổi, tính ngược, thứ trong tuần sau n ngày, bốc bi chắc chắn, số khác loại.
+  - *Số học*: hình thay số (🍎 + 🍎 = 8), cân thăng bằng, dãy số (đều, xen kẽ, khoảng cách tăng, gấp đôi), tính nhanh, hình chữ thập 1–5 (dạng đề Archimedes), thỏ ăn cà rốt / bắp cải.
+  - *Lý thuyết số*: số chỉ viết bằng một số chữ số, đếm chữ số khi viết từ 1 đến n, tổng chữ số, xếp 4 chữ số để tổng lớn nhất, chẵn lẻ, ba số liên tiếp, chia có dư.
+  - *Hình học*: ô vuông bị mất, ô xám / trắng, que diêm, đếm hình vuông / hình chữ nhật, bậc thang khối lập phương, kiến đi theo mũi tên, đoạn thẳng.
+  - *Tổ hợp*: chọn áo quần, bắt tay / thi đấu vòng tròn, lập số, đường đi trên lưới, đổi tiền, chia bi, ô vuông kì diệu.
+- **Thi thử** (`js/exam.js`): mỗi lần là một đề mới do máy tạo theo dạng bài (không chép đề thật).
+  - *Kiểu Kangaroo*: 24 câu trắc nghiệm A–E, 3 phần 3 / 4 / 5 điểm, 60 phút.
+  - *Kiểu TIMO / HKIMO*: 25 câu, 5 mảng × 5 câu, 4 điểm mỗi câu, điền đáp án, 60 phút.
+  - *Đề mini*: 10 câu, 15 phút.
+  - Có đồng hồ đếm ngược, thanh chọn câu, nộp bài, điểm theo từng mảng và xem lại từng câu kèm đáp án. Góc phụ huynh có bảng kết quả thi thử.
 - **Độ khó**:
   - Mặc định "Tự động": bé lên 1 mức khi 2 lượt liền đúng từ 80% trở lên, xuống 1 mức khi một lượt đúng dưới 40%.
   - Phụ huynh có thể cố định Mức 1, 2 hoặc 3 trong Góc phụ huynh.
   - Lớp 2: cộng trừ có nhớ trong 20 và trong 100, số đến 1000, nhân chia 2 và 5, đơn vị đo (kg, l, cm, dm, m, km), thời gian, tiền Việt Nam, toán có lời văn.
 - **Phản hồi thân thiện**: trả lời sai được thử lại 1 lần, sai lần nữa thì hiện đáp án đúng. Có thể trả lời bằng bàn phím: phím số, Enter, Backspace; phím 1–4 để chọn đáp án.
 - **3 trò chơi**: Bắn bóng bay (60 giây), Lật thẻ ghép cặp, Đua xe tính nhẩm. Mỗi trò đều ghi lại kỷ lục.
-- **Phần thưởng**: sao (1–3 sao mỗi lượt), 12 huy hiệu, chuỗi ngày học liên tiếp, mục tiêu học mỗi ngày.
+- **Phần thưởng**: sao (1–3 sao mỗi lượt), 13 huy hiệu, chuỗi ngày học liên tiếp, mục tiêu học mỗi ngày.
 - **Góc phụ huynh**: phải giải một phép nhân mới vào được. Trang này cho xem:
   - tỉ lệ đúng theo từng chủ đề và các chủ đề cần luyện thêm;
   - số phút học trong 7 ngày qua và các hoạt động gần đây;
@@ -59,6 +70,8 @@ js/generators.js    sinh câu hỏi cho từng chủ đề
 js/generators-advanced.js   dạng bài nâng cao lớp 1
 js/generators-challenge.js  mức 3 thử thách, số chẵn / số lẻ
 js/generators-levels.js     thêm dạng bài và mức 3 cho các chủ đề cơ bản lớp 1, lớp 2
+js/generators-contest.js    toán tư duy, 5 mảng luyện thi quốc tế
+js/exam.js                  thi thử kiểu Kangaroo, TIMO / HKIMO, đề mini
 js/topics.js        danh mục chủ đề và trò chơi
 js/practice.js      màn luyện tập
 js/rewards.js       sao, huy hiệu, pháo giấy, màn kết quả
