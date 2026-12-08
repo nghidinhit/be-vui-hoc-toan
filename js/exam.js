@@ -59,11 +59,21 @@
       return !!it;
     };
     if (kind === 'kangaroo') {
+      // Câu không phải số (vd "Ai cao nhất?") giữ nguyên 3–4 lựa chọn; tối đa 3 câu như vậy mỗi đề
+      let few = 0;
+      const conv = (q) => {
+        const c = toChoice(q, 5);
+        if (c && c.options.length < 5) return few < 3 ? c : null;
+        return c;
+      };
       for (const [level, pts] of [[1, 3], [2, 4], [3, 5]]) {
         let k = 0;
         while (k < 8) {
           const topic = Math.random() < 0.7 ? pick(ct) : pick(ex);
-          if (add(topic, level, (q) => toChoice(q, 5), pts)) k++;
+          if (add(topic, level, conv, pts)) {
+            k++;
+            if (items[items.length - 1].q.options.length < 5) few++;
+          }
         }
       }
     } else if (kind === 'timo') {

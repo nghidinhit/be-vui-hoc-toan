@@ -40,6 +40,17 @@
     });
   }
 
+  // Nâng cao kiểu phiếu cuối tuần (dạng bài phiếu nâng cao của các trường như I-sắc Niu-tơn)
+  const NCOLORS = ['#6d4c41', '#00838f', '#558b2f', '#ad1457', '#f57f17'];
+  for (const grade of [1, 2]) {
+    App.gen.newton.AREAS.forEach((a, i) => {
+      App.TOPICS.push({
+        id: `g${grade}-n-${a.key}`, grade, group: 'Phiếu nâng cao', maxLevel: 3, title: a.title, desc: a.desc, icon: a.icon, color: NCOLORS[i],
+        gen: (level) => a.gen(level + grade - 1),
+      });
+    });
+  }
+
   // Ôn tập tổng hợp: trộn câu hỏi của mọi chủ đề trong lớp
   for (const grade of [1, 2]) {
     const gens = App.TOPICS.filter((t) => t.grade === grade).map((t) => (level) => t.gen(Math.min(level, t.maxLevel || 3)));
@@ -64,6 +75,7 @@
   App.TOPIC_GROUPS = [
     { id: 'Cơ bản', title: '📚 Luyện tập cơ bản' },
     { id: 'Nâng cao', title: '🚀 Nâng cao' },
+    { id: 'Phiếu nâng cao', title: '🏫 Phiếu nâng cao cuối tuần (dạng bài trường Newton, Archimedes...)' },
     { id: 'Thi quốc tế', title: '🏅 Toán tư duy & luyện thi quốc tế (Kangaroo, TIMO, HKIMO, SASMO)' },
     { id: 'Tổng hợp', title: '🏆 Ôn tập tổng hợp' },
   ];

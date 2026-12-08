@@ -354,3 +354,14 @@ small { font-weight: 600; }
 .rv.no { background: #ffebee; }
 .rv summary { cursor: pointer; }
 .answers.choices.five.wide { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+/* Phiếu nâng cao */
+.strip-cells { display: flex; flex-wrap: nowrap; justify-content: center; gap: 0; }
+.strip-cells .sc { width: min(46px, 6.6vw) !important; height: min(46px, 6.6vw) !important; font-size: min(1.4rem, 4.5vw) !important; }
+.strip-cells .sc, .pyr .sc { width: 46px; height: 46px; display: grid; place-items: center; border: 2px solid #f9a825; background: #fffde7; font-size: 1.4rem; font-weight: 800; margin: -1px 0 0 -2px; }
+.sc.q { background: #fff3c4; color: #e65100; }
+.pyr { display: flex; flex-direction: column; align-items: center; }
+.pyr-row { display: flex; }
+.nt-bals { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.nt-bal { display: flex; align-items: center; gap: 10px; font-size: 1.7rem; }
+.nt-bal span { min-width: 70px; padding: 2px 10px; border-bottom: 4px solid #8d6e63; text-align: center; }
+.emoji-row { font-size: 1.8rem; text-align: center; letter-spacing: 2px; }

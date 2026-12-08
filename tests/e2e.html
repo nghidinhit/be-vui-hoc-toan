@@ -3,7 +3,7 @@
 <body><pre id="out">running…</pre>
 <iframe id="f" style="width:1000px;height:800px"></iframe>
 <script>
-// Mở index.html trong iframe và điều khiển: tạo hồ sơ → luyện mọi chủ đề → chơi 3 trò → phụ huynh → huy hiệu.
+// Mở app.html trong iframe và điều khiển: tạo hồ sơ → luyện mọi chủ đề → chơi 3 trò → phụ huynh → huy hiệu.
 // LƯU Ý: trang này XÓA dữ liệu localStorage của ứng dụng (cùng origin) trước khi chạy.
 const log = [], errs = [];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -45,7 +45,7 @@ f.onload = async () => {
     $('.profile-form').requestSubmit();
     await sleep(50);
     check(w.location.hash === '#/home', 'tạo hồ sơ → trang chủ');
-    check($$('.topic-card').length === 21 + 3 + 3, 'trang chủ lớp 1 có 21 chủ đề + 3 đề thi thử + 3 trò chơi');
+    check($$('.topic-card').length === 26 + 3 + 3, 'trang chủ lớp 1 có 26 chủ đề + 3 đề thi thử + 3 trò chơi');
     check($('.topic-card').getAttribute('href').startsWith('#/topic/'), 'thẻ chủ đề mở màn chọn mức');
     await go('topic/g1-add10');
     check($$('.level-card').length === 3 && !!$('.level-card.rec'), 'màn chọn mức có 3 mức và mức gợi ý');
@@ -135,6 +135,6 @@ f.onload = async () => {
   document.getElementById('out').textContent = (errs.length ? 'FAIL\n' + errs.join('\n') + '\n---\n' : 'PASS\n') + log.join('\n');
 };
 // Chỉ chạy khi có ?run=1 — tránh vô tình xóa dữ liệu của bé khi mở trang này trên web
-if (/[?&]run=1\b/.test(location.search)) f.src = '../index.html';
+if (/[?&]run=1\b/.test(location.search)) f.src = '../app.html';
 else document.getElementById('out').textContent = 'Trang kiểm thử này sẽ XÓA dữ liệu học đã lưu. Thêm ?run=1 vào địa chỉ để chạy.';
 </script></body></html>

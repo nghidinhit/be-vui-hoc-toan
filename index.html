@@ -2,32 +2,120 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ff7043">
-  <title>Bé Vui Học Toán – Toán lớp 1, lớp 2</title>
+  <title>Bé Vui Học Toán – Học toán lớp 1, lớp 2 miễn phí</title>
+  <meta name="description" content="Ứng dụng học toán miễn phí cho bé lớp 1, lớp 2: luyện tập theo chủ đề với 3 mức độ, phiếu nâng cao cuối tuần, luyện thi toán quốc tế (Kangaroo, TIMO, HKIMO), trò chơi và trang theo dõi cho phụ huynh.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧮</text></svg>">
+  <script>
+    // Đường dẫn cũ dạng /#/topic/... → chuyển sang ứng dụng
+    if (/^#\//.test(location.hash)) location.replace('app.html' + location.hash);
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/home.css">
 </head>
 <body>
-  <main id="app"></main>
-  <noscript>Vui lòng bật JavaScript để dùng ứng dụng.</noscript>
+  <header class="nav">
+    <a class="brand" href="./">🧮 Bé Vui Học Toán</a>
+    <nav>
+      <a href="#tinh-nang">Tính năng</a>
+      <a href="#noi-dung">Nội dung</a>
+      <a href="#thu">Thử ngay</a>
+      <a href="#phu-huynh">Phụ huynh</a>
+      <a class="btn small" href="app.html">Vào học</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Học toán thật vui<br>cho bé <span class="hl">lớp 1</span> và <span class="hl">lớp 2</span></h1>
+      <p>Hàng nghìn câu hỏi được tạo mới mỗi lần học, bám sát chương trình Toán GDPT 2018, thêm phần nâng cao và luyện thi toán quốc tế. Miễn phí, không quảng cáo, không cần tài khoản.</p>
+      <div class="cta">
+        <a class="btn big" href="app.html">🚀 Bắt đầu học ngay</a>
+        <a class="btn ghost big" href="#thu">✏️ Thử một câu</a>
+      </div>
+      <ul class="stats">
+        <li><b id="st-topics">50+</b><span>chủ đề</span></li>
+        <li><b>3</b><span>mức độ mỗi chủ đề</span></li>
+        <li><b>∞</b><span>câu hỏi mới</span></li>
+        <li><b>13</b><span>huy hiệu</span></li>
+      </ul>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="bubble b1">7 + 8 = ?</div>
+      <div class="bubble b2">🍎 + 🍎 = 8</div>
+      <div class="bubble b3">⭐⭐⭐</div>
+      <div class="mascot">🦉</div>
+      <div class="bubble b4">35 &gt; 29</div>
+    </div>
+  </section>
+
+  <section id="tinh-nang" class="section">
+    <h2>Bé sẽ được học gì?</h2>
+    <div class="features">
+      <article class="feat" style="--c:#ff8a65"><div class="ic">📚</div><h3>Luyện tập theo chủ đề</h3><p>Đếm số, cộng trừ, so sánh, hình học, đo lường, xem giờ, tiền Việt Nam, bảng nhân chia… mỗi lượt 10 câu.</p></article>
+      <article class="feat" style="--c:#5c6bc0"><div class="ic">🎚️</div><h3>3 mức độ</h3><p>Làm quen → Nâng cao → Thử thách. Ứng dụng gợi ý mức phù hợp dựa trên kết quả gần đây của bé.</p></article>
+      <article class="feat" style="--c:#6d4c41"><div class="ic">🏫</div><h3>Phiếu nâng cao cuối tuần</h3><p>Suy luận logic, xếp hàng, cân thăng bằng, đếm hình, tháp số… theo các dạng bài nâng cao của các trường chất lượng cao.</p></article>
+      <article class="feat" style="--c:#7e57c2"><div class="ic">🏅</div><h3>Luyện thi quốc tế</h3><p>Toán tư duy như Kangaroo, TIMO, HKIMO, SASMO và đề thi thử có đồng hồ, chấm điểm, xem lại lời giải.</p></article>
+      <article class="feat" style="--c:#43a047"><div class="ic">🎮</div><h3>Trò chơi tính nhẩm</h3><p>Bắn bóng bay, lật thẻ ghép cặp, đua xe tính nhẩm — vừa chơi vừa luyện phản xạ.</p></article>
+      <article class="feat" style="--c:#f9a825"><div class="ic">🏆</div><h3>Sao & huy hiệu</h3><p>Mỗi lượt học được 1–3 sao, chuỗi ngày học liên tiếp và 13 huy hiệu để bé có động lực mỗi ngày.</p></article>
+    </div>
+  </section>
+
+  <section id="noi-dung" class="section alt">
+    <h2>Nội dung theo từng lớp</h2>
+    <div class="grades">
+      <div class="grade" data-grade="1"><h3>🐣 Lớp 1</h3><div class="groups"></div></div>
+      <div class="grade" data-grade="2"><h3>🦊 Lớp 2</h3><div class="groups"></div></div>
+    </div>
+  </section>
+
+  <section id="thu" class="section">
+    <h2>Thử một câu nhé!</h2>
+    <div class="demo card">
+      <div class="demo-bar">
+        <select id="demo-topic" aria-label="Chọn chủ đề"></select>
+        <select id="demo-level" aria-label="Chọn mức">
+          <option value="1">Mức 1</option><option value="2">Mức 2</option><option value="3">Mức 3</option>
+        </select>
+        <button class="btn small" id="demo-new">🔄 Câu khác</button>
+      </div>
+      <div id="demo-q"></div>
+    </div>
+  </section>
+
+  <section id="phu-huynh" class="section alt">
+    <h2>Dành cho phụ huynh</h2>
+    <div class="parents">
+      <ul class="checks">
+        <li>👨‍👩‍👧 Nhiều hồ sơ cho các bé trên cùng một máy.</li>
+        <li>📊 Trang phụ huynh: tỉ lệ đúng theo chủ đề, thời gian học 7 ngày, chủ đề cần luyện thêm, kết quả thi thử.</li>
+        <li>🔒 Dữ liệu chỉ lưu trên trình duyệt của gia đình — không gửi đi đâu, không cần đăng nhập.</li>
+        <li>📱 Dùng tốt trên điện thoại, máy tính bảng và máy tính.</li>
+        <li>🧠 Câu hỏi do máy tạo mới theo dạng bài, đáp án được tính và kiểm thử tự động hàng trăm nghìn lần.</li>
+      </ul>
+      <div class="steps">
+        <div><b>1</b>Tạo hồ sơ cho bé</div>
+        <div><b>2</b>Chọn lớp và chủ đề</div>
+        <div><b>3</b>Chọn mức độ và làm 10 câu</div>
+        <div><b>4</b>Nhận sao, xem tiến bộ</div>
+      </div>
+    </div>
+    <div class="cta center"><a class="btn big" href="app.html">🚀 Vào học ngay</a></div>
+  </section>
+
+  <footer>Bé Vui Học Toán · Miễn phí cho mọi gia đình · <a href="app.html">Mở ứng dụng</a></footer>
 
   <script src="js/util.js"></script>
-  <script src="js/storage.js"></script>
-  <script src="js/router.js"></script>
   <script src="js/generators.js"></script>
   <script src="js/generators-advanced.js"></script>
   <script src="js/generators-challenge.js"></script>
   <script src="js/generators-levels.js"></script>
   <script src="js/generators-contest.js"></script>
+  <script src="js/generators-newton.js"></script>
   <script src="js/topics.js"></script>
-  <script src="js/rewards.js"></script>
-  <script src="js/practice.js"></script>
-  <script src="js/games.js"></script>
-  <script src="js/parent.js"></script>
-  <script src="js/exam.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/home.js"></script>
 </body>
 </html>

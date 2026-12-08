@@ -4,17 +4,18 @@
 
 ## Chạy ứng dụng
 
-- Cách 1: mở trực tiếp file `index.html` bằng trình duyệt (Chrome, Edge, Firefox, Safari).
+- Cách 1: mở trực tiếp file `index.html` (trang giới thiệu) hoặc `app.html` (ứng dụng) bằng trình duyệt (Chrome, Edge, Firefox, Safari).
 - Cách 2: chạy một web server tĩnh trong thư mục này:
   ```bash
   python3 -m http.server 8000
   # mở http://localhost:8000
   ```
+- Trang giới thiệu `index.html` có nút **Vào học** để mở ứng dụng `app.html`. Đường dẫn cũ dạng `/#/topic/...` tự chuyển sang ứng dụng.
 
 ## Tính năng
 
 - **Hồ sơ cho từng bé**: dùng được cho nhiều bé trên cùng một máy. Tiến độ được lưu trong `localStorage` của trình duyệt.
-- **35 chủ đề luyện tập**, mỗi lượt 10, 15 hoặc 20 câu (phụ huynh chọn), câu hỏi sinh ngẫu nhiên. **Mọi chủ đề đều có 3 mức** (Làm quen, Nâng cao, Thử thách). Bấm vào một chủ đề, bé tự chọn mức; mức gợi ý được đánh dấu ✨ theo kết quả các lượt trước.
+- **45 chủ đề luyện tập**, mỗi lượt 10, 15 hoặc 20 câu (phụ huynh chọn), câu hỏi sinh ngẫu nhiên. **Mọi chủ đề đều có 3 mức** (Làm quen, Nâng cao, Thử thách). Bấm vào một chủ đề, bé tự chọn mức; mức gợi ý được đánh dấu ✨ theo kết quả các lượt trước.
   - Lớp 1, cơ bản: đếm số, so sánh, cộng trừ trong 10, cộng trừ không nhớ trong 100, chục và đơn vị, hình học, đo độ dài (cm), giờ và ngày.
   - Lớp 1, **nâng cao** (`js/generators-advanced.js`, mọi phép tính đều không nhớ đúng chương trình lớp 1):
     - *Điền số so sánh*: tìm số lớn nhất / bé nhất (`13 + ? < 17`, `15 - ? > 11`, `? - 4 < 5`, `? + ? < 9`, `5 + ? < 3 + 6`); đếm số điền được (`12 < ? < 17`); so sánh hai phép tính.
@@ -41,6 +42,12 @@
   - *Lý thuyết số*: số chỉ viết bằng một số chữ số, đếm chữ số khi viết từ 1 đến n, tổng chữ số, xếp 4 chữ số để tổng lớn nhất, chẵn lẻ, ba số liên tiếp, chia có dư.
   - *Hình học*: ô vuông bị mất, ô xám / trắng, que diêm, đếm hình vuông / hình chữ nhật, bậc thang khối lập phương, kiến đi theo mũi tên, đoạn thẳng.
   - *Tổ hợp*: chọn áo quần, bắt tay / thi đấu vòng tròn, lập số, đường đi trên lưới, đổi tiền, chia bi, ô vuông kì diệu.
+- **Phiếu nâng cao cuối tuần** (`js/generators-newton.js`): 5 chủ đề cho mỗi lớp theo các dạng bài trong phiếu nâng cao lớp 1 của các trường chất lượng cao (như Tiểu học I-sắc Niu-tơn). Câu hỏi là câu mới do máy tạo theo dạng bài, không chép đề của trường.
+  - *Suy luận logic*: ai có gì (gợi ý "không…"), thứ tự về đích, sắp xếp to nhỏ, bảng hình không trùng hàng / cột, đoán tuổi từ điều kiện chữ số. Gợi ý được chọn bằng cách thử mọi cách sắp xếp, nên luôn chỉ có đúng một đáp án.
+  - *Xếp hàng & quy luật*: số bạn đứng giữa, đếm cả hàng (ngồi kín ghế, đứng ngay trước, đứng chính giữa), cột đèn và cây xanh, dãy lặp lại, k ô liền nhau có tổng bằng S, chim nhảy tiến – lùi.
+  - *Cân & đổi quà*: cân bắc cầu nhiều bước, hai chiếc cân (tổng – hiệu), đổi điểm 10 lấy hoa, cho bớt để bằng nhau, thay hình trên cân.
+  - *Đếm hình & đếm cách*: hình vuông trong hình bậc thang, pha màu, chọn áo quần khác màu, lập số có chữ số 0, đếm số theo chữ số.
+  - *Toán thực tế*: tuổi theo lớp học, tưới cây nhiều chậu nhất, thỏ ăn bắp cải / cà rốt, tháp số, hình thay số.
 - **Thi thử** (`js/exam.js`): mỗi lần là một đề mới do máy tạo theo dạng bài (không chép đề thật).
   - *Kiểu Kangaroo*: 24 câu trắc nghiệm A–E, 3 phần 3 / 4 / 5 điểm, 60 phút.
   - *Kiểu TIMO / HKIMO*: 25 câu, 5 mảng × 5 câu, 4 điểm mỗi câu, điền đáp án, 60 phút.
@@ -61,8 +68,11 @@
 ## Cấu trúc
 
 ```
-index.html          khung trang
+index.html          trang giới thiệu (homepage)
+app.html            ứng dụng
 css/style.css       giao diện
+css/home.css        giao diện trang giới thiệu
+js/home.js          trang giới thiệu: danh sách chủ đề, thử một câu
 js/util.js          hàm tiện ích
 js/storage.js       hồ sơ và tiến độ (localStorage)
 js/router.js        điều hướng theo hash (#/home, #/practice/g1-add10, ...)
@@ -71,6 +81,7 @@ js/generators-advanced.js   dạng bài nâng cao lớp 1
 js/generators-challenge.js  mức 3 thử thách, số chẵn / số lẻ
 js/generators-levels.js     thêm dạng bài và mức 3 cho các chủ đề cơ bản lớp 1, lớp 2
 js/generators-contest.js    toán tư duy, 5 mảng luyện thi quốc tế
+js/generators-newton.js     phiếu nâng cao cuối tuần, 5 chủ đề
 js/exam.js                  thi thử kiểu Kangaroo, TIMO / HKIMO, đề mini
 js/topics.js        danh mục chủ đề và trò chơi
 js/practice.js      màn luyện tập
