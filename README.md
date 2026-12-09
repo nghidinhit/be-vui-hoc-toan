@@ -67,9 +67,11 @@
 - **3 trò chơi**: Bắn bóng bay (60 giây), Lật thẻ ghép cặp, Đua xe tính nhẩm. Mỗi trò đều ghi lại kỷ lục.
 - **Phần thưởng**: sao (1–3 sao mỗi lượt), 13 huy hiệu, chuỗi ngày học liên tiếp, mục tiêu học mỗi ngày.
 - **Góc phụ huynh**: phải giải một phép nhân mới vào được. Trang này cho xem:
-  - tỉ lệ đúng theo từng chủ đề và các chủ đề cần luyện thêm;
-  - số phút học trong 7 ngày qua và các hoạt động gần đây;
-  - cài đặt lớp, mục tiêu mỗi ngày, xóa tiến độ, xóa hồ sơ.
+  - xem theo từng lớp: số chủ đề đã học trên tổng số, số chủ đề đã tốt, điểm trung bình (thang 10);
+  - nhận xét tự động: tiến bộ so với tuần trước, phần đã tốt, phần khá, phần còn yếu, phần lâu chưa ôn, gợi ý chủ đề nên học tiếp;
+  - bản đồ chủ đề theo nhóm, mỗi chủ đề có trạng thái (Thành thạo / Tốt / Khá / Cần luyện / Mới làm quen / Chưa học) tính theo 5 lượt gần nhất, kèm mức hiện tại, xu hướng và ngày học cuối. Bấm vào chủ đề để xem biểu đồ điểm từng lượt và các câu bé làm sai (câu hỏi, bé trả lời, đáp án đúng);
+  - biểu đồ tiến bộ 8 tuần, số phút học 7 ngày, kết quả thi thử, hoạt động gần đây;
+  - cài đặt lớp, mục tiêu mỗi ngày, độ khó, số câu mỗi lượt; tải và nhập file sao lưu để chuyển tiến độ sang máy khác; xóa tiến độ, xóa hồ sơ.
 
 ## Cấu trúc
 

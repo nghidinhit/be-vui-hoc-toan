@@ -16,7 +16,8 @@
     const level = chosen || App.storage.topicLevel(p, id);
     const seen = new Set();
     const t0 = Date.now();
-    let idx = 0, correct = 0, attempts = 0, locked = false, typed = '', q = null, timer = null;
+    let idx = 0, correct = 0, attempts = 0, locked = false, typed = '', q = null, timer = null, firstWrong = null;
+    const mistakes = [];
 
     function newQuestion() {
       // Trộn ~25% câu ở mức thấp hơn để bé không nản
@@ -32,7 +33,7 @@
         const key = q.prompt + q.visual.replace(/fill="[^"]*"/g, '');
         if (!seen.has(key)) { seen.add(key); break; }
       }
-      attempts = 0; locked = false; typed = '';
+      attempts = 0; locked = false; typed = ''; firstWrong = null;
       render();
     }
 
@@ -108,6 +109,13 @@
         return;
       }
       attempts++;
+      if (attempts === 1) {
+        firstWrong = String(v);
+        // Ghi lại câu sai để phụ huynh xem (chỉ lưu chữ, không lưu hình)
+        const tmp = document.createElement('div');
+        tmp.innerHTML = q.prompt;
+        mistakes.push({ q: tmp.textContent.replace(/\s+/g, ' ').trim().slice(0, 220), a: q.answer + (q.unit ? ' ' + q.unit : ''), g: firstWrong, v: q.visual ? 1 : 0, lv: level });
+      }
       card.classList.remove('shake');
       void card.offsetWidth;
       card.classList.add('shake');
@@ -139,7 +147,7 @@
     function finish() {
       const stars = App.rewards.starsFor(correct, TOTAL);
       App.storage.addSession(p, {
-        kind: 'practice', topicId: id, level, correct, total: TOTAL, stars, durationSec: Math.round((Date.now() - t0) / 1000),
+        kind: 'practice', topicId: id, level, correct, total: TOTAL, stars, mistakes: mistakes.slice(0, 15), durationSec: Math.round((Date.now() - t0) / 1000),
       });
       const fresh = App.rewards.check(p);
       const titles = ['Cố gắng thêm nhé! 💪', 'Khá lắm! 👍', 'Giỏi lắm! 🎉', 'Xuất sắc! 🏆'];

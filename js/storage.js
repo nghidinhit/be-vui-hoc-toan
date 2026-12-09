@@ -81,6 +81,12 @@
       p.history.push(rec);
       if (p.history.length > MAX_HISTORY) p.history.splice(0, p.history.length - MAX_HISTORY);
       p.stars += rec.stars || 0;
+      // Chỉ giữ chi tiết câu sai của 200 lượt luyện tập gần nhất để không đầy bộ nhớ
+      let n = 0;
+      for (let i = p.history.length - 1; i >= 0; i--) {
+        const h = p.history[i];
+        if (h.mistakes && ++n > 200) delete h.mistakes;
+      }
       save();
     },
 
@@ -112,6 +118,59 @@
       if (last2.length === 2 && last2.every((h) => (h.level || 1) === cur && h.correct / h.total >= 0.8)) return Math.min(cur + 1, maxL);
       if (cur > 1 && s[s.length - 1].correct / s[s.length - 1].total < 0.4) return cur - 1;
       return cur;
+    },
+    // Kết quả gần đây (tối đa 5 lượt cuối) phản ánh trình độ hiện tại tốt hơn kết quả từ đầu
+    topicReport(p, topicId) {
+      const s = this.topicSessions(p, topicId);
+      const all = this.topicStats(p, topicId);
+      if (!s.length) return { ...all, status: 'new', recent: null, trend: 0, last: null, scores: [], level: 1, maxLevelDone: 0 };
+      const acc = (arr) => arr.reduce((a, h) => a + h.correct, 0) / arr.reduce((a, h) => a + h.total, 0);
+      const recent = acc(s.slice(-5));
+      let trend = 0;
+      if (s.length >= 4) {
+        const k = Math.min(3, Math.floor(s.length / 2));
+        const d = acc(s.slice(-k)) - acc(s.slice(-2 * k, -k));
+        trend = d >= 0.1 ? 1 : d <= -0.1 ? -1 : 0;
+      }
+      const maxLevelDone = s.reduce((a, h) => Math.max(a, h.correct / h.total >= 0.8 ? h.level || 1 : 0), 0);
+      let status;
+      if (all.total < 15) status = 'start';
+      else if (recent >= 0.85) status = maxLevelDone >= 3 ? 'master' : 'good';
+      else if (recent >= 0.65) status = 'ok';
+      else status = 'weak';
+      return {
+        ...all, status, recent, trend, maxLevelDone,
+        last: s[s.length - 1].date,
+        level: this.topicLevel(p, topicId),
+        scores: s.slice(-12).map((h) => Math.round((h.correct / h.total) * 100)),
+        mistakes: s.slice().reverse().flatMap((h) => (h.mistakes || []).map((m) => ({ ...m, date: h.date }))),
+      };
+    },
+    exportData() {
+      return JSON.stringify({ app: 'bevuihoctoan', version: 1, exportedAt: new Date().toISOString(), data: db });
+    },
+    // Gộp file sao lưu: hồ sơ trùng id thì gộp lịch sử (bỏ lượt trùng thời điểm), hồ sơ mới thì thêm vào
+    importData(txt) {
+      let obj;
+      try { obj = JSON.parse(txt); } catch (e) { return { ok: false, error: 'không đọc được JSON' }; }
+      const data = obj && obj.app === 'bevuihoctoan' ? obj.data : null;
+      if (!data || !Array.isArray(data.profiles)) return { ok: false, error: 'không phải file sao lưu của Bé Vui Học Toán' };
+      let added = 0, updated = 0;
+      for (const q of data.profiles) {
+        if (!q || !q.id || !Array.isArray(q.history)) continue;
+        const cur = this.get(q.id);
+        if (!cur) { db.profiles.push(q); added++; continue; }
+        const seen = new Set(cur.history.map((h) => h.ts));
+        const extra = q.history.filter((h) => !seen.has(h.ts));
+        cur.history = cur.history.concat(extra).sort((a, b) => (a.ts || 0) - (b.ts || 0));
+        cur.stars += extra.reduce((a, h) => a + (h.stars || 0), 0);
+        cur.badges = Array.from(new Set([...(cur.badges || []), ...(q.badges || [])]));
+        for (const [g, v] of Object.entries(q.games || {})) if (!cur.games[g]) cur.games[g] = v;
+        updated++;
+      }
+      if (!db.currentId && db.profiles[0]) db.currentId = db.profiles[0].id;
+      save();
+      return { ok: true, added, updated };
     },
     streak(p) {
       const days = new Set(p.history.map((h) => h.date));

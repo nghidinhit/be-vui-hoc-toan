@@ -125,7 +125,16 @@ f.onload = async () => {
     check(!!$('.gate'), 'trang phụ huynh có khóa');
     w.sessionStorage.setItem('bevuihoctoan.parentOK', '1');
     await go('home'); await go('parent');
-    check($$('.stat').length === 5 && $$('.trow').length === NT && !!$('.chart'), 'trang phụ huynh hiển thị thống kê');
+    const pg = w.App.storage.current().grade;
+    const NG = w.App.TOPICS.filter((t) => t.grade === pg).length;
+    check($$('.stat').length === 8 && $$('.trow').length === NG && $$('.chart').length === 2 && !!$('.summary'), 'trang phụ huynh hiển thị thống kê');
+    check($$('.mistakes li').length > 0, 'trang phụ huynh liệt kê câu bé làm sai');
+    $$('.grade-tabs button').find((b) => b.dataset.g !== String(pg)).click(); await sleep(20);
+    check($$('.trow').length === NT - NG, 'chuyển tab lớp trên trang phụ huynh');
+    check($$('.trow-d .status').every((x) => !/Chưa học/.test(x.textContent)), 'mọi chủ đề đều có trạng thái');
+    const hl = w.App.storage.current().history.length;
+    const imp = w.App.storage.importData(w.App.storage.exportData());
+    check(imp.ok && imp.updated === 1 && w.App.storage.current().history.length === hl,'nhập lại file sao lưu không nhân đôi lịch sử');
     await go('badges');
     check($$('.badge').length === w.App.rewards.BADGES.length, 'trang huy hiệu');
 
